@@ -1,0 +1,175 @@
+/*
+ * --------------------------------
+ * ESTILOS BASE Y CONTENEDOR
+ * --------------------------------
+ */
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f4f4f9;
+}
+
+/*
+ * Esto es CLAVE para el posicionamiento:
+ * El elemento padre del calendario debe ser 'position: relative'
+ */
+.datepicker-container {
+    /* Define un ancho fijo para el ejemplo */
+    width: 280px; 
+    position: relative; /* CLAVE */
+    display: inline-block;
+}
+
+/*
+ * --------------------------------
+ * INPUT Y BOTÓN
+ * --------------------------------
+ */
+
+.datepicker-input-wrapper {
+    display: flex;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.date-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.calendar-button {
+    background-color: #eee;
+    border: none;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #555;
+    border-left: 1px solid #ccc;
+    transition: background-color 0.2s;
+}
+
+.calendar-button:hover {
+    background-color: #ddd;
+}
+
+/*
+ * --------------------------------
+ * CALENDARIO DESPLEGABLE
+ * --------------------------------
+ */
+
+/*
+ * Esto es CLAVE para el posicionamiento:
+ * El elemento calendario debe ser 'position: absolute' para que se posicione
+ * en relación con su padre 'relative' (.datepicker-container).
+ */
+.calendar-dropdown {
+    position: absolute; /* CLAVE */
+    top: 100%; /* Coloca el calendario justo debajo del input */
+    left: 0;
+    margin-top: 5px; /* Pequeño espacio entre input y calendario */
+    width: 100%; /* Opcional: que tenga el mismo ancho que el input */
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    padding: 10px;
+}
+
+/*
+ * --------------------------------
+ * ENCABEZADO Y NAVEGACIÓN
+ * --------------------------------
+ */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 0 5px;
+}
+
+.month-year {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.nav-button {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #007bff; /* Color primario */
+    padding: 5px;
+    line-height: 1;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.nav-button:hover {
+    background-color: #f0f0f0;
+}
+
+/*
+ * --------------------------------
+ * CUADRÍCULA DE DÍAS (USANDO CSS GRID)
+ * --------------------------------
+ */
+
+.calendar-grid {
+    display: grid;
+    /* 7 columnas de igual tamaño para los 7 días de la semana */
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 2px;
+    text-align: center;
+}
+
+.day-label {
+    font-weight: bold;
+    color: #777;
+    padding: 5px 0;
+    font-size: 0.85em;
+}
+
+.day-number {
+    /* Estilo base para cada número de día */
+    padding: 8px 0;
+    font-size: 0.9em;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.day-number:hover {
+    background-color: #f0f0f0;
+}
+
+.day-empty {
+    /* Espacios vacíos al inicio del mes */
+    visibility: hidden;
+}
+
+.current-date {
+    /* Estilo para el día actual */
+    background-color: #007bff; /* Color primario */
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Opcional: Estilo al pasar el mouse por el día actual */
+.current-date:hover {
+    background-color: #0056b3; 
+}
